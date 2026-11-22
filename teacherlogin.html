@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        .underline{text-decoration: underline;}
+        .margin{margin: 5px;}
+        .marginup{margin-top: 10px;}
+        .centering{align-items: center; text-align: center;}
+        .margin1{margin: 30px;}
+        .centering1{align-items: center; text-align: center;}
+        .scale1{transform: scale(1.5);}
+        .marginup1{margin-top: 150px;}
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login or sign in</title>
+</head>
+<body style="background-color: rgb(140, 163, 163); color: rgba(2, 36, 25, 0.99);">
+    <div class="centering">
+        <div class="underline">
+            <h2>signin or login</h2>
+        </div>
+        
+        <textarea id="loginInput" placeholder="login or sign in"></textarea>
+        
+        <div class="marginup">
+            <div class="margin">
+                <button onclick="handleLogin()" style="background-color: aqua; height: 35px; cursor: pointer;">
+                    sign in or login
+                </button>
+            </div>
+        </div>
+        
+        <div class="centering">
+            <div class="marginup">
+                <div class="scale">
+                    <img src="Screenshot 2026-10-09 211435.png" alt="Preview">
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function handleLogin() {
+            var input = document.getElementById("loginInput").value;
+            
+            if (input.trim() === "") {
+                alert("Please enter your username or password first!");
+            } else {
+                alert("Logging in as: " + input);
+                window.location.href = "teacherindex.html";
+            }
+        }
+    </script>
+</body>
+</html>

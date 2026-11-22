@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        .centering { align-items: center; text-align: center; }
+        .margin { margin: 30px; }
+        #status-message {
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Word</title>
+</head>
+<body style="background-color: rgb(218, 201, 6);">
+    <div class="centering">
+        <h1><strong><u>type in your word</u></strong></h1>
+        <div class="margin">
+            <input type="text" id="newWordInput" placeholder="type here" style="height: 30px; width: 800px; font-size: 18px;">
+        </div>
+        <input type="button" value="save" onclick="saveWord()" style="height: 40px; width: 80px; font-size: 20px; cursor: pointer;">
+        <button style="height: 40px; width: 80px; font-size: 17px; cursor: pointer;"><a href="index.html" style="text-decoration: none; color: black;">go back</a></button>
+        <div id="status-message"></div>
+    </div>
+
+    <script>
+        function saveWord() {
+            const inputField = document.getElementById("newWordInput");
+            const word = inputField.value.trim().toLowerCase();
+            const messageDiv = document.getElementById("status-message");
+
+            if (!word) {
+                messageDiv.style.color = "red";
+                messageDiv.textContent = "Please enter a word before saving!";
+                return;
+            }
+
+            let savedWords = JSON.parse(localStorage.getItem("mySpellingWords")) || [];
+
+            if (savedWords.includes(word)) {
+                messageDiv.style.color = "orange";
+                messageDiv.textContent = `"${word}" is already in your word list!`;
+                return;
+            }
+
+            savedWords.push(word);
+            localStorage.setItem("mySpellingWords", JSON.stringify(savedWords));
+
+            inputField.value = "";
+            messageDiv.style.color = "green";
+            messageDiv.textContent = `Saved "${word}" successfully!`;
+        }
+    </script>
+</body>
+</html>

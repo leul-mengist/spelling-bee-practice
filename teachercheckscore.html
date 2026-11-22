@@ -1,0 +1,20 @@
+</head>
+<body style="background-color: gold;">
+    <input style="font-size: 40px; color: green; width: 1520px;" id="scoreDisplay" type="text" placeholder="student's score">
+    
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const incomingScore = urlParams.get("score");
+
+        if (incomingScore) {
+            let scoreresult = JSON.parse(localStorage.getItem("result")) || [];
+            if (!scoreresult.includes(incomingScore)) {
+                scoreresult.push(incomingScore);
+                localStorage.setItem("result", JSON.stringify(scoreresult));
+            }
+            
+            document.getElementById("score").textContent = `Saved Score: ${incomingScore}`;
+        }
+    </script>
+</body>
+</html>
